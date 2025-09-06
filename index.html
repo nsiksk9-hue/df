@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحتي</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://cdn.discordapp.com/attachments/1409504412556329071/1412531760872554546/93D2EFB4-8052-4C8A-B96C-C3EB4866196A.png') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #0000ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    .image-container img {
+      width: 750px;
+      height: auto;
+      border: 2px solid #0000ff;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
+    }
+    .video-container {
+      margin-top: 20px;
+      width: 560px;
+      max-width: 90%;
+      aspect-ratio: 16/9;
+      box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
+    }
+    .info {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #0000ff;
+      text-shadow: 0px 0px 8px #0000ff;
+      letter-spacing: 2px;
+      white-space: pre-wrap;
+    }
+    .text {
+      margin-top: 20px;
+      font-size: 2em;
+      color: #0000ff;
+      text-shadow: 0px 0px 8px #0000ff;
+      letter-spacing: 3px;
+    }
+    .link-btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #0000ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,255,0.8);
+      font-size: 1.2em;
+    }
+    .link-btn:hover {
+      background: #2222ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <img src="https://cdn.discordapp.com/attachments/1409504412556329071/1412531760872554546/93D2EFB4-8052-4C8A-B96C-C3EB4866196A.png" alt="صورة">
+  </div>
+
+  <div class="video-container">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/x4maoo4A3x4?autoplay=1&loop=1&playlist=x4maoo4A3x4&mute=1"
+      title="YouTube video player" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="info" id="ip-info">
+    يتم تحميل بيانات الجهاز...
+  </div>
+
+  <div class="text"> لا تغلى وانا طبعي سموح لا تخلي عزة النفس تلعب دورها </div>
+
+  <a href="https://discord.gg/YEEG2e8YvX" target="_blank" class="link-btn">ادخل السيرفر</a>
+
+  <script>
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        delete data.readme;
+        const infoDiv = document.getElementById('ip-info');
+        infoDiv.textContent = 
+          'IP: ' + data.ip + '\\n' +
+          'City: ' + data.city + '\\n' +
+          'Region: ' + data.region + '\\n' +
+          'Country: ' + data.country + '\\n' +
+          'Org: ' + data.org + '\\n' +
+          'Timezone: ' + data.timezone;
+      })
+      .catch(err => {
+        document.getElementById('ip-info').textContent = 'خطأ في جلب البيانات';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
